@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>월별 가계부</title>
+<meta name="description" content="달마다 쓴 돈을 적고 정리하는 개인용 가계부">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&family=Noto+Sans+KR:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band row" style="padding-block:12px">
+  <h1>월별 가계부</h1>
+  <button class="line push" id="csv" type="button">CSV 저장</button>
+  <button class="line" id="setb" type="button">예산·분류</button>
+  <button class="line" id="bakb" type="button">백업</button>
+</header>
+<main>
+<section class="band top">
+  <div>
+    <div class="row">
+      <button class="arrow line" id="prev" type="button" aria-label="이전 달">‹</button>
+      <p class="month num" id="mon" aria-live="polite"></p>
+      <button class="arrow line" id="next" type="button" aria-label="다음 달">›</button>
+      <button id="now" type="button" style="text-decoration:underline">이번 달로</button>
+    </div>
+    <p id="total" class="num">0<small>원</small></p>
+    <p id="diff"></p>
+    <div id="budget"></div>
+    <div id="fixed" class="row" hidden><p></p><button class="line" id="fixgo" type="button">넣기</button><button id="fixno" type="button">이번엔 안 함</button></div>
+  </div>
+  <div class="panel" id="home">
+    <form id="f" autocomplete="off">
+      <div><label for="amt">얼마를 썼나요?</label>
+        <input id="amt" inputmode="numeric" placeholder="0" maxlength="14">
+        <div class="plus" id="plus"></div></div>
+      <div><label for="memo">어디에</label><input id="memo" list="memos" maxlength="80" placeholder="예: 점심 김치찌개"><datalist id="memos"></datalist></div>
+      <fieldset><legend>분류</legend><div class="chips" id="chips"></div></fieldset>
+      <div class="two">
+        <div><label for="date">날짜</label><input id="date" type="date"></div>
+        <div><label for="pay">결제</label><select id="pay"><option>신용카드</option><option>체크카드</option><option>간편결제</option><option>계좌이체</option><option>현금</option></select></div>
+      </div>
+      <label class="check"><input type="checkbox" id="fix">매달 나가는 고정지출</label>
+      <p id="ferr" role="alert" hidden></p>
+      <div class="row"><button class="ghost" id="del" type="button" hidden>삭제</button><button class="ghost" id="cancel" type="button" hidden>취소</button><button class="go" id="save">지출 추가</button></div>
+    </form>
+  </div>
+</section>
+<section class="band">
+  <div class="row"><h2 id="yt"></h2><p class="dim push" id="ys" style="margin-block:0"></p></div>
+  <div id="bars"></div>
+</section>
+<section class="band split">
+  <div><h2>분류별</h2><div id="cats" style="margin-top:12px"></div></div>
+  <div>
+    <div class="row"><h2 id="lt">지출 내역</h2><button id="clear" type="button" class="line" hidden>전체 보기</button><input id="q" class="push" type="search" placeholder="모든 달에서 검색" aria-label="모든 달에서 검색"></div>
+    <div id="list"></div>
+  </div>
+</section>
+</main>
+<dialog id="ed" aria-labelledby="edt"><div class="panel" id="edp"><h2 id="edt">지출 수정</h2></div></dialog>
+<dialog id="sd" aria-labelledby="sdt"><div class="panel"><h2 id="sdt">예산·분류</h2>
+  <form id="sf">
+    <div><label for="bud">한 달 예산 (원)</label><input id="bud" inputmode="numeric" placeholder="비워 두면 예산을 쓰지 않습니다" maxlength="14"></div>
+    <div><label for="catl">분류 (한 줄에 하나씩)</label><textarea id="catl" rows="10"></textarea></div>
+    <p id="serr" role="alert" hidden style="margin:0"></p>
+    <div class="row"><button class="ghost" type="button" id="sx">취소</button><button class="go">저장</button></div>
+  </form></div></dialog>
+<dialog id="bd" aria-labelledby="bdt"><div class="panel"><h2 id="bdt">백업</h2>
+  <p>내역은 이 브라우저에만 저장됩니다. 방문 기록을 지우거나 기기를 바꾸면 사라지니 가끔 백업 파일을 받아 두세요.</p>
+  <p>불러오면 지금 내역에 합쳐지고, 같은 항목과 예산·분류는 백업 내용으로 바뀝니다.</p>
+  <p id="berr" role="alert" hidden></p>
+  <input id="bfile" type="file" accept=".json,application/json" aria-label="백업 파일" hidden>
+  <div class="row"><button class="ghost" id="bx" type="button">닫기</button><button class="ghost" id="bin" type="button">불러오기</button><button class="go" id="bout" type="button">백업 파일 받기</button></div>
+</div></dialog>
+<div id="toast" role="status" hidden><span></span><button type="button">되돌리기</button></div>
+<script src="app.js"></script>
+</body>
+</html>
