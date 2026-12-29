@@ -25,7 +25,9 @@
       <button id="now" type="button" style="text-decoration:underline">이번 달로</button>
     </div>
     <p id="total" class="num">0<small>원</small></p>
+    <p id="brk" class="dim"></p>
     <p id="diff"></p>
+    <div id="sal"><label for="salary">월급</label><span class="won"><input id="salary" inputmode="numeric" placeholder="0" maxlength="14" autocomplete="off" aria-describedby="saln">원</span><p id="left"></p><p class="dim" id="saln"></p></div>
     <div id="budget"></div>
     <div id="fixed" class="row" hidden><p></p><button class="line" id="fixgo" type="button">넣기</button><button id="fixno" type="button">이번엔 안 함</button></div>
   </div>
@@ -40,10 +42,19 @@
         <div><label for="date">날짜</label><input id="date" type="date"></div>
         <div><label for="pay">결제</label><select id="pay"><option>신용카드</option><option>체크카드</option><option>간편결제</option><option>계좌이체</option><option>현금</option></select></div>
       </div>
-      <label class="check"><input type="checkbox" id="fix">매달 나가는 고정지출</label>
+      <label class="check" id="fixlab" hidden><input type="checkbox" id="fix">매달 나가는 고정지출</label>
       <p id="ferr" role="alert" hidden></p>
       <div class="row"><button class="ghost" id="del" type="button" hidden>삭제</button><button class="ghost" id="cancel" type="button" hidden>취소</button><button class="go" id="save">지출 추가</button></div>
     </form>
+  </div>
+</section>
+<section class="band" id="bills">
+  <div class="row"><h2>매달 내는 돈</h2><b class="num push" id="bsum"></b></div>
+  <p class="dim" style="margin:4px 0 18px">여기에 적은 돈은 위의 ‘지출 추가’에 또 적지 않아도 됩니다.</p>
+  <div class="cols">
+    <div><h3>고정지출</h3><div id="fixl"></div><button class="line" id="fixadd" type="button">항목 추가</button><p class="dim" id="h-fixed"></p></div>
+    <div><h3>공과금·교통비</h3><div class="bill"><label for="b-elec" id="l-elec">전기세</label><span class="won"><input id="b-elec" data-k="elec" inputmode="numeric" placeholder="0" maxlength="14" autocomplete="off" aria-describedby="h-elec">원</span><span class="dim" id="h-elec"></span></div><div class="bill"><label for="b-gas" id="l-gas">가스비</label><span class="won"><input id="b-gas" data-k="gas" inputmode="numeric" placeholder="0" maxlength="14" autocomplete="off" aria-describedby="h-gas">원</span><span class="dim" id="h-gas"></span></div><div class="bill"><label for="b-trans" id="l-trans">교통비</label><span class="won"><input id="b-trans" data-k="trans" inputmode="numeric" placeholder="0" maxlength="14" autocomplete="off" aria-describedby="h-trans">원</span><span class="dim" id="h-trans"></span></div></div>
+    <div><h3>카드값</h3><div class="bill"><label for="b-card" id="l-card">카드값</label><span class="won"><input id="b-card" data-k="card" inputmode="numeric" placeholder="0" maxlength="14" autocomplete="off" aria-describedby="h-card">원</span><span class="dim" id="h-card"></span></div><div class="bill"><label for="b-inst" id="l-inst">할부</label><span class="won"><input id="b-inst" data-k="inst" inputmode="numeric" placeholder="0" maxlength="14" autocomplete="off" aria-describedby="h-inst">원</span><span class="dim" id="h-inst"></span></div></div>
   </div>
 </section>
 <section class="band">
@@ -51,7 +62,7 @@
   <div id="bars"></div>
 </section>
 <section class="band split">
-  <div><h2>분류별</h2><div id="cats" style="margin-top:12px"></div></div>
+  <div><h2>지출 내역 분류별</h2><div id="cats" style="margin-top:12px"></div></div>
   <div>
     <div class="row"><h2 id="lt">지출 내역</h2><button id="clear" type="button" class="line" hidden>전체 보기</button><input id="q" class="push" type="search" placeholder="모든 달에서 검색" aria-label="모든 달에서 검색"></div>
     <div id="list"></div>
@@ -68,7 +79,7 @@
   </form></div></dialog>
 <dialog id="bd" aria-labelledby="bdt"><div class="panel"><h2 id="bdt">백업</h2>
   <p>내역은 이 브라우저에만 저장됩니다. 방문 기록을 지우거나 기기를 바꾸면 사라지니 가끔 백업 파일을 받아 두세요.</p>
-  <p>불러오면 지금 내역에 합쳐지고, 같은 항목과 예산·분류는 백업 내용으로 바뀝니다.</p>
+  <p>불러오면 지금 내역에 합쳐지고, 같은 항목과 월급·예산·분류는 백업 내용으로 바뀝니다.</p>
   <p id="berr" role="alert" hidden></p>
   <input id="bfile" type="file" accept=".json,application/json" aria-label="백업 파일" hidden>
   <div class="row"><button class="ghost" id="bx" type="button">닫기</button><button class="ghost" id="bin" type="button">불러오기</button><button class="go" id="bout" type="button">백업 파일 받기</button></div>

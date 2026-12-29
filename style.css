@@ -21,6 +21,21 @@ button{min-height:44px;border:0;background:none;cursor:pointer;border-radius:4px
 #total{font-size:clamp(44px,7.6vw,92px);font-weight:800;line-height:1.05;letter-spacing:-.035em;margin:12px 0 10px;white-space:nowrap}
 #total small{font-size:.42em;letter-spacing:0;margin-inline-start:.1em}
 #diff{font-size:18px;margin:0 0 24px}
+#sal{display:grid;grid-template-columns:auto minmax(0,220px) minmax(0,1fr);gap:4px 14px;align-items:center;margin-bottom:22px}
+#sal label{font-size:18px;font-weight:800}#sal p{margin:0}#saln{grid-column:1/-1}
+#brk{margin:0 0 6px;font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 48px;align-items:start}
+.cols h3{font-size:17px;font-weight:800;margin:0 0 10px;border-bottom:2px solid var(--ink);padding-bottom:4px}
+.bill{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:2px 10px;align-items:center;margin-bottom:10px}
+.bill .dim{grid-column:1/-1;text-align:end}.bill .dim:empty{display:none}
+.bill input,.fx input{width:100%;min-height:44px;border:1px solid var(--dim);border-radius:4px;background:var(--field);padding:6px 10px;font-size:16px}
+.bill input,.fx .a{text-align:right;font-weight:600}
+.fx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;gap:6px;margin-bottom:8px}.fx button{padding:0;font-size:20px}
+#h-fixed{margin:8px 0 0}
+.won{display:flex;align-items:center;gap:6px}
+#salary{width:100%;min-height:48px;border:1px solid var(--dim);border-radius:4px;background:var(--field);padding:6px 12px;font-size:20px;font-weight:800;text-align:right}
+#left b{white-space:nowrap}
+@media(max-width:600px){#sal{grid-template-columns:auto minmax(0,1fr)}#left{grid-column:1/-1}}
 .meter{height:14px;background:var(--track);margin:6px 0;overflow:hidden}
 .meter i{display:block;height:100%;background:var(--teal)}.over .meter i{background:var(--red)}.over b{color:var(--red)}
 .panel{background:var(--panel);color:#fff;padding:22px;border-radius:6px}
@@ -68,6 +83,6 @@ dialog h2{color:#fff;margin-bottom:16px}
 .empty{padding:36px 0;max-width:34em}
 #toast{position:fixed;inset:auto 16px 20px;margin:auto;width:fit-content;max-width:calc(100% - 32px);display:flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);padding:6px 8px 6px 18px;border-radius:6px;z-index:5;min-height:52px}
 #toast button{font-weight:800;text-decoration:underline}
-@media(max-width:860px){.top,.split{grid-template-columns:minmax(0,1fr)}#total{font-size:clamp(40px,12vw,76px)}}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}.top,.split{grid-template-columns:minmax(0,1fr)}#total{font-size:clamp(40px,12vw,76px)}}
 @media(max-width:420px){.top .month{font-size:20px}header h1{flex:1 0 100%}header .push{margin:0}#next+button{padding:0}.top .row{gap:6px}}
 @media(max-width:700px){#bars{height:180px}#bars u{visibility:hidden}#bars [aria-pressed=true] u,#bars button:hover u,#bars button:focus-visible u{visibility:visible}#bars button{font-size:13px}#q{max-width:none}.panel{padding:16px}}
